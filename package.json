@@ -3,7 +3,7 @@
   "version": "1.15.1",
   "description": "Companion extension for the linkding bookmark service",
   "license": "MIT",
-  "author": "Sascha I\u00dfbr\u00fccker",
+  "author": "Sascha Ißbrücker",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sissbruecker/linkding-extension.git"
