@@ -3,7 +3,7 @@
   "version": "1.15.1",
   "description": "Companion extension for the linkding bookmark service",
   "license": "MIT",
-  "author": "Sascha Ißbrücker",
+  "author": "Sascha I\u00dfbr\u00fccker",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sissbruecker/linkding-extension.git"
@@ -15,7 +15,8 @@
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -c -w",
-    "format": "prettier --write \"src/**/*.js\""
+    "format": "prettier --write \"src/**/*.js\"",
+    "test": "node --test"
   },
   "dependencies": {
     "lit": "^3.3.1"

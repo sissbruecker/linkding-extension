@@ -2,6 +2,7 @@ import { LitElement, html } from "lit";
 import { getConfiguration, saveConfiguration } from "./configuration.js";
 import { LinkdingApi } from "./linkding.js";
 import { icons } from "./icons";
+import { normalizeBaseUrl } from "./util";
 
 export class Options extends LitElement {
   static properties = {
@@ -62,8 +63,15 @@ export class Options extends LitElement {
 
   async handleSubmit(e) {
     e.preventDefault();
+    const baseUrl = normalizeBaseUrl(this.baseUrl);
+    if (!baseUrl) {
+      this.isSuccess = false;
+      this.isError = true;
+      return;
+    }
+
     const config = {
-      baseUrl: this.baseUrl,
+      baseUrl,
       token: this.token,
       default_tags: this.default_tags,
       unreadSelected: this.unreadSelected,
@@ -79,6 +87,7 @@ export class Options extends LitElement {
 
     if (testResult) {
       await saveConfiguration(config);
+      this.baseUrl = config.baseUrl;
       this.isError = false;
       this.isSuccess = true;
     } else {
@@ -118,7 +127,7 @@ export class Options extends LitElement {
           <div class="form-input-hint">
             The base URL of your linkding installation, <b>without</b> the
             <samp>/bookmark</samp>
-            path or a trailing slash
+            path (a trailing slash is optional)
           </div>
         </div>
         <div class="form-group">
