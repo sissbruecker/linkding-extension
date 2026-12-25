@@ -15,7 +15,8 @@
   "scripts": {
     "build": "rollup -c",
     "dev": "rollup -c -w",
-    "format": "prettier --write \"src/**/*.js\""
+    "format": "prettier --write \"src/**/*.js\"",
+    "test": "node --test"
   },
   "dependencies": {
     "lit": "^3.3.1"
